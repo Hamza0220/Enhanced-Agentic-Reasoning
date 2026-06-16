@@ -61,4 +61,21 @@ python src/evaluate.py
 
 ## Results
 
-See `results/` folder after running evaluation.
+Evaluation on **GSM8K test set** after two-phase GRPO training (Phase 1: 200 steps correctness-only, Phase 2: 200 steps full reward).
+
+| Metric | Score |
+|--------|-------|
+| **Accuracy** | **85.0%** (85/100 samples) |
+| Format Compliance | 68.0% (68/100) |
+| Tool Usage | 16.0% (16/100) |
+
+**Training Setup**
+- Phase 1 (steps 1–200): correctness reward only (R1-style)
+- Phase 2 (steps 201–400): correctness + format + tool-use rewards
+- Hardware: Kaggle T4 GPU (14.5 GB VRAM)
+- Model loaded in 4-bit quantization via Unsloth
+
+**Notes**
+- Tool usage (16%) was lower than expected; the model preferred direct reasoning over `<python>` calls for simpler problems.
+- Format compliance (68%) reflects partial adoption of the `<think>/<answer>` template — Phase 2 training improved this over Phase 1's 0%.
+- Full results JSON saved to `results/eval_results.json`.
