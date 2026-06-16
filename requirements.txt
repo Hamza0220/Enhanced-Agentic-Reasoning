@@ -1,0 +1,7 @@
+unsloth
+sympy
+pint
+trl
+datasets
+torch
+peft
